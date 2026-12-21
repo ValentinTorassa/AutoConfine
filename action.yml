@@ -133,7 +133,7 @@ runs:
 
     - name: Set up Go
       if: inputs.setup-go == 'true'
-      uses: actions/setup-go@v7
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: ${{ github.action_path }}/go.mod
         cache: false
@@ -187,7 +187,7 @@ runs:
     - name: Upload the profile, trace and logs
       id: upload
       if: ${{ !cancelled() && steps.setup.outputs.dir != '' }}
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: ${{ inputs.artifact-name }}
         path: ${{ steps.setup.outputs.dir }}
